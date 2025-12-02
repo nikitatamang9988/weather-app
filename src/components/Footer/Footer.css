@@ -90,6 +90,11 @@ img {
   object-fit: cover;
 }
 
+a {
+  text-decoration: none;
+  color: inherit; /* keeps your original text color */
+}
+
 @media (max-width: 700px) {
   .container {
     position: fixed; /* Fixes the footer */
