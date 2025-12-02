@@ -6,6 +6,18 @@ import Link from "../assets/linkedin.png";
 import Git from "../assets/github.jpg";
 
 export default function Footer() {
+  const handleEmailClick = () => {
+    console.log("checking 123");
+    if (typeof window === "undefined") return;
+    const email = "nikitatamang9988@gmail.com";
+    const subject = encodeURIComponent("Hello Nikita");
+    const body = encodeURIComponent("Dear Nikita,\n\n");
+
+    window.open(
+      `https://mail.google.com/mail/?view=cm&fs=1&to=${email}&su=${subject}&body=${body}`
+    );
+  };
+
   return (
     <div className="container">
       <div className="left-container">
@@ -14,21 +26,14 @@ export default function Footer() {
 
       <div className="right-card">
         {/* Email */}
-        <a
-          href="mailto:nikitatamang9988@gmail.com"
-          target="_blank"
-          rel="noopener noreferrer"
-          // className="box1"
-        >
-          <div className="box1">
-            <div className="image">
-              <img src={Mail} alt="pic" />
-            </div>
-            <div className="right-container1">
-              <p>nikitatamang9988@gmail.com</p>
-            </div>
+        <div className="box1" onClick={handleEmailClick} role="button">
+          <div className="image">
+            <img src={Mail} alt="pic" />
           </div>
-        </a>
+          <div className="right-container1">
+            <p>nikitatamang9988@gmail.com</p>
+          </div>
+        </div>
 
         {/* LinkedIn */}
         <a

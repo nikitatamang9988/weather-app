@@ -1,12 +1,14 @@
-import React, { useState, useEffect } from "react";
+import React, {useState} from "react";
 import "./Weather.css";
 import Card from "../../Common/Card/Card";
+import EmptyState from "../assets/emptyState.png";
+import Sunji from "../assets/sunji.png";
 
 export default function Weather() {
   const [data, setData] = useState(null);
   const [city, setCity] = useState("");
+  const [apiError, setApiError] = useState(false);
   const apiKey = process.env.REACT_APP_API_KEY;
-
 
   const fetchData = async (cityParam) => {
     try {
@@ -15,18 +17,19 @@ export default function Weather() {
       );
       const result = await response.json();
       console.log("result", result);
+      if (result.cod == 404) {
+        setApiError(true);
+        return;
+      }
       setData(result);
     } catch (error) {
       console.log("Error Fetching Data:", error);
     }
   };
 
-  // useEffect(() => {
-  //   fetchData();
-  // }, []);
-
   const handleClick = () => {
     if (city.trim() !== "") {
+      setData(null)
       fetchData(city);
     }
   };
@@ -41,7 +44,15 @@ export default function Weather() {
         />
         <button onClick={handleClick}>Search</button>
       </div>
-      {data && <Card data={data}/>}
+      {data ? (
+        <Card data={data} />
+      ) : (
+        apiError ? (
+          <img className="empty-cloud" src={EmptyState} alt="no data available" />
+        ) : (
+        <img className="empty-cloud" src={Sunji} alt="no data available" />
+        )
+      )}
     </div>
   );
 }
